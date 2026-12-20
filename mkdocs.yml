@@ -1,0 +1,65 @@
+site_name: gh-pr-sweep
+site_description: Inspect GitHub pull requests and summarize review and CI work
+site_url: https://leizhenzhang.github.io/gh-pr-sweep/
+repo_url: https://github.com/LeizhenZhang/gh-pr-sweep
+repo_name: LeizhenZhang/gh-pr-sweep
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  variant: modern
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+  - scheme: default
+    primary: custom
+    accent: custom
+    toggle:
+      icon: material/brightness-7
+      name: Switch to dark mode
+  - scheme: slate
+    primary: custom
+    accent: custom
+    toggle:
+      icon: material/brightness-4
+      name: Switch to light mode
+  features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - search.suggest
+  - search.highlight
+  - content.code.copy
+  - toc.follow
+plugins:
+- search
+markdown_extensions:
+- admonition
+- attr_list
+- md_in_html
+- tables
+- toc:
+    permalink: true
+- pymdownx.superfences
+- pymdownx.highlight:
+    anchor_linenums: true
+extra_css:
+- assets/extra.css
+extra:
+  social:
+  - icon: fontawesome/brands/github
+    link: https://github.com/LeizhenZhang/gh-pr-sweep
+nav:
+- Overview: index.md
+- Get started: getting-started.md
+- User guide: guide.md
+- Examples: examples.md
+- Reference: reference.md
+- Validation: validation.md
+- Troubleshooting: troubleshooting.md
+- Contributing: contributing.md
+- Release history: changelog.md
+- License: license.md

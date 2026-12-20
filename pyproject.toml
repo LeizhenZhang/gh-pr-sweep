@@ -29,6 +29,12 @@ classifiers = [
 Homepage = "https://github.com/LeizhenZhang/gh-pr-sweep"
 Issues = "https://github.com/LeizhenZhang/gh-pr-sweep/issues"
 
+Documentation = "https://leizhenzhang.github.io/gh-pr-sweep/"
+Changelog = "https://github.com/LeizhenZhang/gh-pr-sweep/blob/main/CHANGELOG.md"
+
+
+
+
 [project.scripts]
 gh-pr-sweep = "gh_pr_sweep.cli:main"
 

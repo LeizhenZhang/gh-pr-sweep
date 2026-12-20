@@ -1,76 +1,70 @@
 # gh-pr-sweep
 
-Inspect a GitHub user's pull requests across repositories. Produce JSON Lines
-and an English or Chinese Markdown report with merge conflicts, unanswered human
-reviews, bot threads, failed checks, CLA checks and draft status.
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/LeizhenZhang/gh-pr-sweep/main/docs/assets/banner-mobile.svg">
+  <img src="https://raw.githubusercontent.com/LeizhenZhang/gh-pr-sweep/main/docs/assets/banner.svg" alt="gh-pr-sweep: Turn scattered PR states into a review queue.">
+</picture>
+
+[![Documentation Status](https://github.com/LeizhenZhang/gh-pr-sweep/actions/workflows/docs.yml/badge.svg)](https://leizhenzhang.github.io/gh-pr-sweep/) [![Tests](https://github.com/LeizhenZhang/gh-pr-sweep/actions/workflows/test.yml/badge.svg)](https://github.com/LeizhenZhang/gh-pr-sweep/actions/workflows/test.yml) [![PyPI version](https://img.shields.io/pypi/v/gh-pr-sweep?color=475569)](https://pypi.org/project/gh-pr-sweep/) [![Python requirement](https://img.shields.io/badge/Python-%3E%3D3.10-3776AB?logo=python&logoColor=white)](https://github.com/LeizhenZhang/gh-pr-sweep/blob/main/pyproject.toml) [![License](https://img.shields.io/github/license/LeizhenZhang/gh-pr-sweep)](https://github.com/LeizhenZhang/gh-pr-sweep/blob/main/LICENSE)
+
+[![Release History](https://img.shields.io/badge/%E2%9C%8D%EF%B8%8F_Release_History%21--None.svg?style=social&logo=github)](https://github.com/LeizhenZhang/gh-pr-sweep/releases) [![GitHub stars](https://img.shields.io/github/stars/LeizhenZhang/gh-pr-sweep?style=social)](https://github.com/LeizhenZhang/gh-pr-sweep/stargazers)
+
+[Documentation](https://leizhenzhang.github.io/gh-pr-sweep/) · [Quick start](#quick-start) · [User guide](https://leizhenzhang.github.io/gh-pr-sweep/guide/) · [API reference](https://leizhenzhang.github.io/gh-pr-sweep/reference/) · [Examples](https://leizhenzhang.github.io/gh-pr-sweep/examples/) · [Release history](https://github.com/LeizhenZhang/gh-pr-sweep/releases)
+
+Inspect GitHub pull requests and summarize review and CI work.
+
+## What it does
+
+- Read pull-request conversations and checks.
+- Classify conflicts, review replies and waiting states.
+- Write English or Chinese reports without modifying PRs.
 
 ## Install
 
 ```sh
-pip install gh-pr-sweep
+python -m pip install gh-pr-sweep==0.1.0
 ```
 
-Python 3.10 or later is required. The package uses the Python standard library.
+Python >=3.10 is declared by the package metadata. See [validation](https://leizhenzhang.github.io/gh-pr-sweep/validation/) for the interpreters and integrations actually tested.
 
-## Authenticate
-
-Set `GH_TOKEN` or `GITHUB_TOKEN`. When both are set, `GH_TOKEN` takes precedence.
-Otherwise, install the GitHub CLI, ensure `gh` is in `PATH`, and run `gh auth login`.
-The scanner reads its token with `gh auth token`. Tokens stay in process memory.
-Your token needs read access to the repositories you want to inspect.
-
-## Scan
+## Quick start
 
 ```sh
-gh-pr-sweep scan --author your-login --json prs.jsonl --markdown prs.md
-gh-pr-sweep scan --author your-login --markdown prs-zh.md --lang zh
-gh-pr-sweep scan --author your-login --state merged
+gh-pr-sweep scan --author YOUR_GITHUB_LOGIN \
+  --json prs.jsonl --markdown prs.md
 ```
 
-The default state is `open`. Other choices are `closed`, `merged` and `all`.
-JSON Lines go to standard output when `--json` is omitted. The summary goes to
-standard error. Reports contain discussion excerpts and should be shared according
-to the repositories' visibility and your intended audience.
+Replace YOUR_GITHUB_LOGIN and authenticate the GitHub CLI or provide the documented read token.
 
-The scanner uses REST search followed by batches of eight GraphQL pull requests,
-with up to three simultaneous batches. Reviews, threads, thread replies, general
-comments and check contexts are paginated. `UNKNOWN` mergeability is retried once
-after three seconds because GitHub computes it lazily. A scan exceeding GitHub's
-1000 search-result limit or returning incomplete search results fails explicitly.
+## How it works
 
-## Triage rules
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/LeizhenZhang/gh-pr-sweep/main/docs/assets/workflow-mobile.svg">
+  <img src="https://raw.githubusercontent.com/LeizhenZhang/gh-pr-sweep/main/docs/assets/workflow.svg" alt="gh-pr-sweep workflow">
+</picture>
 
-- Conflicting mergeability or a dirty merge state requires conflict resolution.
-- An unresolved human thread needs a response when its latest human reviewer
-  comment has no later reply from the PR author in the same thread.
-- Outstanding human change requests also need a response when no later author
-  discussion comment is present. The outstanding change request remains visible
-  in `changes_requested_by` after an author response.
-- Failed checks include their names. Failed checks whose names contain `cla` or
-  `contributor license` receive a separate CLA category for manual verification.
-- Drafts, pending CI and mergeability that remains unknown are shown separately.
-- PRs with no detected action are marked as waiting for maintainers.
+## Documentation
 
-Bot names are detected with the substrings `bot`, `coderabbit`, `copilot` and
-`agent`. This heuristic can misclassify a human login. Author discussion comments
-are included in JSON so existing replies can be reviewed before taking action.
-A general reply is only a response heuristic and does not establish that every
-review request is resolved. CLA name matching identifies a failing check and
-requires a person to determine whether a signature is missing.
+| Start here | What you will find |
+|---|---|
+| [Getting started](https://leizhenzhang.github.io/gh-pr-sweep/getting-started/) | Installation, first run and environment requirements |
+| [User guide](https://leizhenzhang.github.io/gh-pr-sweep/guide/) | Project-specific behavior, options and supported inputs |
+| [API and CLI reference](https://leizhenzhang.github.io/gh-pr-sweep/reference/) | Source-derived interfaces and command entry points |
+| [Examples](https://leizhenzhang.github.io/gh-pr-sweep/examples/) | Runnable examples and configuration recipes |
+| [Validation and limits](https://leizhenzhang.github.io/gh-pr-sweep/validation/) | Actual checks and compatibility boundaries |
+| [Troubleshooting](https://leizhenzhang.github.io/gh-pr-sweep/troubleshooting/) | Common failure states and what to inspect |
+| [Release history](https://github.com/LeizhenZhang/gh-pr-sweep/blob/main/CHANGELOG.md) | Published version history and unreleased changes |
 
-Exit code 0 means the scan completed, including scans with action items. Exit code
-2 means authentication, API access, pagination or output writing failed. The tool
-uses read-only API queries. It creates local reports and makes no PR updates.
+## Release status
 
-## Development
+Current PyPI release: **0.1.0**. Install from PyPI with the command above.
 
-```sh
-pip install -e . pytest
-python -m pytest -q
-gh-pr-sweep --version
-```
+Documentation follows the current `main` branch. Version-tagged source is available from [GitHub Releases](https://github.com/LeizhenZhang/gh-pr-sweep/releases).
 
-Tests use a hand-written fixture with synthetic identities and comments. Network
-calls are mocked.
+## Contributing
 
-MIT license. Copyright (c) 2026 Leizhen Zhang.
+See [CONTRIBUTING.md](https://github.com/LeizhenZhang/gh-pr-sweep/blob/main/CONTRIBUTING.md) for local checks, documentation builds and issue guidance.
+
+## License
+
+[MIT License](https://github.com/LeizhenZhang/gh-pr-sweep/blob/main/LICENSE). Copyright (c) 2026 Leizhen Zhang.

@@ -8,3 +8,7 @@ build/
 tmp/
 tmp_pypi_check/
 .uv-cache/
+
+site/
+
+.cache/
