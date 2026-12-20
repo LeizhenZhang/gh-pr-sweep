@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gh-pr-sweep"
+dynamic = ["version"]
+description = "Inspect GitHub pull requests and summarize review and CI work"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Leizhen Zhang" }]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/LeizhenZhang/gh-pr-sweep"
+Issues = "https://github.com/LeizhenZhang/gh-pr-sweep/issues"
+
+[project.scripts]
+gh-pr-sweep = "gh_pr_sweep.cli:main"
+
+[tool.hatch.version]
+path = "src/gh_pr_sweep/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gh_pr_sweep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

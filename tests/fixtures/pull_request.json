@@ -1,0 +1,30 @@
+{
+  "repo": "example/project",
+  "number": 7,
+  "url": "https://github.com/example/project/pull/7",
+  "title": "Improve parser behavior",
+  "author": {"login": "contributor"},
+  "headRefOid": "0123456789abcdef",
+  "isDraft": false,
+  "updatedAt": "2026-01-02T00:00:00Z",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "CLEAN",
+  "reviewDecision": "REVIEW_REQUIRED",
+  "reviews": {"nodes": [], "pageInfo": {"hasNextPage": false, "endCursor": null}},
+  "reviewThreads": {
+    "nodes": [{
+      "id": "synthetic-thread-1", "isResolved": false, "isOutdated": false,
+      "path": "src/parser.py", "line": 12,
+      "comments": {
+        "nodes": [{"author": {"login": "reviewer"}, "body": "Please cover the empty input.", "createdAt": "2026-01-01T00:00:00Z", "url": "https://github.com/example/project/pull/7#discussion-1"}],
+        "pageInfo": {"hasNextPage": false, "endCursor": null}
+      }
+    }],
+    "pageInfo": {"hasNextPage": false, "endCursor": null}
+  },
+  "comments": {"nodes": [], "pageInfo": {"hasNextPage": false, "endCursor": null}},
+  "commits": {"nodes": [{"commit": {"statusCheckRollup": {"state": "SUCCESS", "contexts": {
+    "nodes": [{"__typename": "CheckRun", "name": "tests", "status": "COMPLETED", "conclusion": "SUCCESS", "detailsUrl": "https://github.com/example/project/actions/runs/1"}],
+    "pageInfo": {"hasNextPage": false, "endCursor": null}
+  }}}}]}
+}
